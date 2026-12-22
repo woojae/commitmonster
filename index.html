@@ -89,6 +89,7 @@
               <li class="tree-folder is-open" role="treeitem"><span class="tree-row"><i class="codicon codicon-chevron-down"></i><i class="codicon codicon-folder-opened folder-icon"></i>snacks</span>
                 <ul id="file-list"></ul>
               </li>
+              <li class="tree-item" role="treeitem" data-file="evolution"><span class="tree-row"><span class="file-icon fi-evo"><i class="codicon codicon-type-hierarchy-sub"></i></span>monster.evolution</span></li>
               <li class="tree-item" role="treeitem" data-file="game"><span class="tree-row"><span class="file-icon fi-game"><i class="codicon codicon-game"></i></span>muncher.game</span></li>
               <li class="tree-item" role="treeitem" data-file="video-opus-5-6-blender"><span class="tree-row"><span class="file-icon fi-video"><i class="codicon codicon-play"></i></span>music-video-opus-5.6-blender.mp4</span></li>
               <li class="tree-item" role="treeitem" data-file="video-fable-blender"><span class="tree-row"><span class="file-icon fi-video"><i class="codicon codicon-play"></i></span>music-video-fable-5.2-blender.mp4</span></li>
@@ -213,6 +214,61 @@
           </div>
         </div>
 
+        <div class="editor-evolution" id="editor-evolution" hidden>
+          <div class="evo-body">
+            <div class="evo-top">
+              <div class="evo-stage-wrap">
+                <canvas id="evo-stage" class="evo-stage" role="img" aria-label="Commit Monster"></canvas>
+                <p class="evo-say" id="evo-say" aria-live="polite"></p>
+              </div>
+              <div class="evo-card">
+                <div class="evo-title">
+                  <h2 id="evo-name">The original</h2>
+                  <span class="evo-best" id="evo-best" hidden><i class="codicon codicon-star-full"></i> Best so far</span>
+                </div>
+                <p class="evo-meta" id="evo-meta"></p>
+                <p class="evo-note" id="evo-note"></p>
+                <div class="evo-change">
+                  <div class="evo-diff">
+                    <p id="evo-diff-head"></p>
+                    <ul id="evo-diff"></ul>
+                  </div>
+                  <div class="evo-film">
+                    <button type="button" class="evo-still" id="evo-still" hidden></button>
+                    <button type="button" class="btn btn-tiny evo-watch" id="evo-watch" hidden><i class="codicon codicon-play"></i> Watch this film</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="evo-bar">
+              <button type="button" class="btn btn-tiny" id="evo-prev" aria-label="Previous form"><i class="codicon codicon-chevron-left"></i></button>
+              <button type="button" class="btn btn-tiny btn-primary" id="evo-auto">Evolve</button>
+              <button type="button" class="btn btn-tiny" id="evo-next" aria-label="Next form"><i class="codicon codicon-chevron-right"></i></button>
+              <span class="evo-step" id="evo-step"></span>
+              <button type="button" class="btn btn-tiny" id="evo-feed"><i class="codicon codicon-flame"></i> Feed him</button>
+              <span class="evo-help">&larr; &rarr; to step &middot; Space or click to feed &middot; drag to turn the 3D ones</span>
+            </div>
+            <div class="evo-scroll" id="evo-scroll">
+              <div class="evo-sheet">
+                <div class="evo-lane-names" aria-hidden="true"><span class="lane-openai">OpenAI</span><span class="lane-claude">Claude</span><span class="lane-gemini">Gemini</span><span class="lane-open">Open models</span></div>
+                <div class="evo-graph" id="evo-graph">
+                  <svg class="evo-lanes" id="evo-lanes" viewBox="0 0 14 220" preserveAspectRatio="none" aria-hidden="true"></svg>
+                  <span class="evo-ghost">no film yet</span>
+                </div>
+                <div class="evo-genome" id="evo-genome"></div>
+              </div>
+            </div>
+            <p class="evo-legend"><span class="evo-gene is-on"></span> part of him <span class="evo-gene is-half"></span> borrowed for a scene or two <span class="evo-gene is-unseen"></span> not checked. Click a trait to see who kept it first.</p>
+            <section class="evo-compare" aria-labelledby="evo-compare-title">
+              <h3 id="evo-compare-title">Same line, every film</h3>
+              <p class="evo-sub">All thirteen films use the same song, so any lyric is a fair fight. Pick one, then click a still to watch from there.</p>
+              <div class="evo-chips" id="evo-chips"></div>
+              <p class="evo-line" id="evo-line"></p>
+              <div class="evo-wall" id="evo-wall"></div>
+            </section>
+          </div>
+        </div>
+
         <div class="editor-video" id="editor-video" hidden>
           <div class="video-frame" id="video-frame">
             <button type="button" class="video-poster" id="video-play" aria-label="Play the Commit Monster music video generated by Opus 5.6 in Blender">
@@ -238,6 +294,8 @@
           <p>Open <b>my-code.txt</b>, paste anything, and press Feed Me. He is not picky.</p>
           <h2>Arcade</h2>
           <p>Open <b>muncher.game</b> to let him loose in a maze made of code. Eat every glyph, dodge the four bugs (NullPointer, RaceCondition, OffByOne, MemoryLeak), and grab a cookie to make them edible for a few seconds. Arrows or <kbd>WASD</kbd> to move, <kbd>P</kbd> to pause.</p>
+          <h2>Evolution</h2>
+          <p>Open <b>monster.evolution</b> to see what thirteen films did to him, from a blue circle to a furry thing with hands and a tail. <kbd>&larr;</kbd> <kbd>&rarr;</kbd> to step through, click to feed him, drag to turn the 3D ones.</p>
           <h2>Music video</h2>
           <p>Open <b>music-video-opus-5.6-blender.mp4</b> to watch the Commit Monster music video, generated by Opus 5.6 in Blender. Open <b>music-video-fable-5.2-blender.mp4</b> for the take generated by Fable 5.2 in Blender, <b>music-video-fable-5.2-blender-v2.mp4</b> for the v2 Blender take, <b>music-video-fable-5.2.mp4</b> for Fable 5.2's first take, <b>music-video-opus-5-5.mp4</b> for the original, <b>music-video-opus-5.6.mp4</b> for Opus 5.6, <b>music-video-openai-astra-6.mp4</b> for the take generated by OpenAI Astra 6, <b>music-video-openai-astra-6-2.mp4</b> for OpenAI Astra 6.2, <b>music-video-openai-astra-6-3.mp4</b> for OpenAI Astra 6.3, <b>music-video-openai-astra-6-3-blender.mp4</b> for OpenAI Astra 6.3 in Blender, <b>music-video-gemini4-hydrogen.mp4</b> for the take generated by Gemini 4 Hydrogen, <b>music-video-gemini4-neon.mp4</b> for Gemini 4 Neon, or <b>music-video-gemini-flash-3-8-High.mp4</b> for Gemini Flash 3.8 (High). All thirteen stream from YouTube once you press play.</p>
           <h2>Known issues</h2>
@@ -311,5 +369,6 @@
   <script src="js/snacks.js"></script>
   <script src="js/app.js"></script>
   <script src="js/muncher.js"></script>
+  <script src="js/evolution.js"></script>
 </body>
 </html>
