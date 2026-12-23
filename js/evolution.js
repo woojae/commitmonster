@@ -1072,7 +1072,7 @@
 
   function startAuto() {
     if (state.index >= FORMS.length - 1) go(0, true);
-    state.auto = true;
+    state.auto = state.played = true;
     state.autoAt = state.t + (state.index === 0 && state.morph >= 1 ? 0.2 : 2);
     renderAuto();
   }
@@ -1084,7 +1084,7 @@
   function renderAuto() {
     els.auto.innerHTML = state.auto
       ? '<i class="codicon codicon-debug-pause"></i> Pause'
-      : `<i class="codicon codicon-sparkle"></i> ${state.index >= FORMS.length - 1 ? 'Replay' : 'Evolve'}`;
+      : `<i class="codicon codicon-sparkle"></i> ${state.played && state.index >= FORMS.length - 1 ? 'Replay' : 'Evolve'}`;
   }
 
   const esc = (s) => s.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
@@ -1326,6 +1326,10 @@
     if (!state.visible) { stopAuto(); state.drag = null; return; }
     if (!state.opened) {
       state.opened = true;
+      // Open on the best of them. Evolve goes back to the original and plays forward from there.
+      state.index = Math.max(0, FORMS.findIndex((f) => f.best));
+      state.yaw = form().rest || 0;
+      if (form().atlas) image(form().atlas);
       image('faces');
       buildGraph();
       buildGenome();

@@ -30,6 +30,7 @@ Then visit http://localhost:8000.
   the Explorer (see below).
 - `js/evolution.js` — the family tree behind `monster.evolution` in the
   Explorer (see below), with its pictures in `img/evolution/`.
+- `img/posters/` — the thumbnail for each music video.
 - `vendor/` — pinned local copies of the Codicons and Press Start 2P fonts, so
   the page loads nothing from third-party hosts until you play the music video
   (see `vendor/README.md`).
@@ -49,17 +50,17 @@ Then visit http://localhost:8000.
 | Play Commit Muncher | Open `muncher.game` in the Explorer, or `Commit Muncher: Play` in the palette |
 | See him evolve | It is the front page. Later, open `monster.evolution` in the Explorer, or `Commit Monster: Show Evolution` in the palette |
 | Watch the music video | Open `music-video-opus-5.6-blender.mp4` in the Explorer, or `Commit Monster: Play Music Video` in the palette |
-| Watch the Fable 5.2 Blender video | Open `music-video-fable-5.2-blender.mp4` in the Explorer, or `Commit Monster: Play Music Video (Fable 5.2 Blender)` in the palette |
-| Watch the Fable 5.2 Blender v2 video | Open `music-video-fable-5.2-blender-v2.mp4` in the Explorer, or `Commit Monster: Play Music Video (Fable 5.2 Blender v2)` in the palette |
-| Watch the Fable 5.2 video | Open `music-video-fable-5.2.mp4` in the Explorer, or `Commit Monster: Play Music Video (Fable 5.2)` in the palette |
-| Watch the Opus 5.5 video | Open `music-video-opus-5-5.mp4` in the Explorer, or `Commit Monster: Play Music Video (Opus 5.5)` in the palette |
 | Watch the Opus 5.6 video | Open `music-video-opus-5.6.mp4` in the Explorer, or `Commit Monster: Play Music Video (Opus 5.6)` in the palette |
-| Watch the OpenAI Astra 6 video | Open `music-video-openai-astra-6.mp4` in the Explorer, or `Commit Monster: Play Music Video (OpenAI Astra 6)` in the palette |
-| Watch the OpenAI Astra 6.2 video | Open `music-video-openai-astra-6-2.mp4` in the Explorer, or `Commit Monster: Play Music Video (OpenAI Astra 6.2)` in the palette |
-| Watch the OpenAI Astra 6.3 video | Open `music-video-openai-astra-6-3.mp4` in the Explorer, or `Commit Monster: Play Music Video (OpenAI Astra 6.3)` in the palette |
+| Watch the Opus 5.5 video | Open `music-video-opus-5-5.mp4` in the Explorer, or `Commit Monster: Play Music Video (Opus 5.5)` in the palette |
+| Watch the Fable 5.2 Blender v2 video | Open `music-video-fable-5.2-blender-v2.mp4` in the Explorer, or `Commit Monster: Play Music Video (Fable 5.2 Blender v2)` in the palette |
+| Watch the Fable 5.2 Blender video | Open `music-video-fable-5.2-blender.mp4` in the Explorer, or `Commit Monster: Play Music Video (Fable 5.2 Blender)` in the palette |
+| Watch the Fable 5.2 video | Open `music-video-fable-5.2.mp4` in the Explorer, or `Commit Monster: Play Music Video (Fable 5.2)` in the palette |
 | Watch the OpenAI Astra 6.3 Blender video | Open `music-video-openai-astra-6-3-blender.mp4` in the Explorer, or `Commit Monster: Play Music Video (OpenAI Astra 6.3 Blender)` in the palette |
-| Watch the Gemini 4 Hydrogen video | Open `music-video-gemini4-hydrogen.mp4` in the Explorer, or `Commit Monster: Play Music Video (Gemini 4 Hydrogen)` in the palette |
+| Watch the OpenAI Astra 6.3 video | Open `music-video-openai-astra-6-3.mp4` in the Explorer, or `Commit Monster: Play Music Video (OpenAI Astra 6.3)` in the palette |
+| Watch the OpenAI Astra 6.2 video | Open `music-video-openai-astra-6-2.mp4` in the Explorer, or `Commit Monster: Play Music Video (OpenAI Astra 6.2)` in the palette |
+| Watch the OpenAI Astra 6 video | Open `music-video-openai-astra-6.mp4` in the Explorer, or `Commit Monster: Play Music Video (OpenAI Astra 6)` in the palette |
 | Watch the Gemini 4 Neon video | Open `music-video-gemini4-neon.mp4` in the Explorer, or `Commit Monster: Play Music Video (Gemini 4 Neon)` in the palette |
+| Watch the Gemini 4 Hydrogen video | Open `music-video-gemini4-hydrogen.mp4` in the Explorer, or `Commit Monster: Play Music Video (Gemini 4 Hydrogen)` in the palette |
 | Watch the Gemini Flash 3.8 video | Open `music-video-gemini-flash-3-8-High.mp4` in the Explorer, or `Commit Monster: Play Music Video (Gemini Flash 3.8)` in the palette |
 
 ## Commit Muncher
@@ -80,9 +81,9 @@ losing all show up in the terminal and the Timeline.
 ## Evolution
 
 `monster.evolution` is the front page: it is the tab on top when the site loads.
-It lines up what each model turned the monster into across the
+It opens on Opus 5.6 Blender, the best so far, and lines up what each model turned the monster into across the
 thirteen music videos, plus the original from this site, as a git graph with a
-lane per lab. Press **Evolve** to play it through, or step with `←` and `→`.
+lane per lab. Press **Evolve** to play it through from the original, or step with `←` and `→`.
 `Space` or a click throws him some code, and dragging turns the 3D ones around.
 Below the graph is a chart of which body parts each film gave him, and a wall
 that shows the same lyric in every film. Clicking a still plays that film from
@@ -119,7 +120,8 @@ and is the default for `Commit Monster: Play Music Video`. It plays the
 `music-video-gemini4-hydrogen.mp4` plays [the one generated by Gemini 4 Hydrogen](https://youtu.be/gcmCRXLSluE),
 `music-video-gemini4-neon.mp4` plays [the one generated by Gemini 4 Neon](https://youtu.be/D_Wh6rSlRm0), and
 `music-video-gemini-flash-3-8-High.mp4` plays [the one generated by Gemini Flash 3.8 (High)](https://youtu.be/b6Xn00iW12I).
-Each shows a poster until you press play. Only then does it embed the player
+Each shows its YouTube thumbnail, from a local copy in `img/posters/`, until you
+press play. A new video needs one named after its file. Only on play does it embed the player
 from `youtube-nocookie.com`, the one third-party origin the Content Security
 Policy allows, as a frame. Closing or leaving the tab removes the player.
 All thirteen share one player, defined in the `VIDEOS` table at the top of `js/app.js`;
