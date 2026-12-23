@@ -867,6 +867,7 @@ kbd {
 .fi-video { background: #e5484d; }
 .fi-video .codicon { font-size: 11px; }
 .editor-video {
+  container-type: size;
   position: absolute;
   inset: 0;
   display: flex;
@@ -880,7 +881,9 @@ kbd {
 .editor-video[hidden] { display: none; }
 .video-frame {
   position: relative;
-  width: min(100%, 960px, calc((100vh - 220px) * 16 / 9));
+  /* as big as the pane allows with the two lines under it, and always 16:9 */
+  flex: none;
+  width: min(100%, 960px, max(200px, calc((100cqh - 64px) * 16 / 9)));
   aspect-ratio: 16 / 9;
   background: #000;
   border: 1px solid rgba(43, 125, 233, 0.35);
@@ -900,7 +903,7 @@ kbd {
   border: 0;
   cursor: pointer;
   color: var(--fg-bright);
-  background: radial-gradient(circle at 50% 40%, #1f4f91 0%, #13233d 55%, #0b0f17 100%);
+  background: #13233d center / cover no-repeat;
 }
 .video-poster[hidden] { display: none; }
 .video-play-icon {
@@ -915,14 +918,12 @@ kbd {
 }
 .video-play-icon .codicon { font-size: 28px; }
 .video-poster:hover .video-play-icon, .video-poster:focus-visible .video-play-icon { transform: scale(1.08); }
-.video-title { font-family: var(--font-pixel); font-size: 18px; letter-spacing: 1px; }
-.video-sub { color: var(--fg-dim); font-size: 13px; }
+.video-sub { margin: 0; color: var(--fg-bright); font-size: 13px; text-align: center; }
 .video-note { margin: 0; color: var(--fg-dim); font-size: 12px; text-align: center; }
 .video-note a { color: var(--accent-hover, #3794ff); text-decoration: none; }
 .video-note a:hover { text-decoration: underline; }
 @media (max-width: 720px) {
   .editor-video { padding: 10px; }
-  .video-title { font-size: 13px; }
 }
 
 /* Evolution (monster.evolution): one monster, as every model drew him */
