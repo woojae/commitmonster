@@ -1264,6 +1264,7 @@
   els.auto.addEventListener('click', () => (state.auto ? stopAuto() : startAuto()));
   els.feed.addEventListener('click', () => feed());
   els.watch.addEventListener('click', () => watch(form()));
+  $('evo-movie').addEventListener('click', () => watch({ video: 'video-evolution' }));
   els.still.addEventListener('click', () => watch(form()));
 
   const at = (e) => { const r = stage.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
