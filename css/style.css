@@ -1180,7 +1180,7 @@ kbd {
   .evo-top { display: contents; }
   .evo-stage-wrap { height: 290px; }
   .evo-card { order: 2; }
-  .evo-bar { order: 1; }
+  .evo-bar { order: 1; flex-wrap: wrap; }
   .evo-scroll { order: 3; border-top: 1px solid var(--border); }
   .evo-legend { order: 4; }
   .evo-compare { order: 5; }
